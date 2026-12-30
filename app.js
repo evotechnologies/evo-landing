@@ -450,9 +450,12 @@ $('#switch').addEventListener('click', () => {
 
 /* ── Planes ────────────────────────────────────────────────────────────── */
 const PLANES = {
-  acceso: { n: 'Acceso listo', usd: 300, mods: 3, para: 'Para equipos que ya saben de pauta y quieren ir más rápido.' },
-  supervision: { n: 'Acceso + supervisión', usd: 600, mods: 5, para: 'Para tener a nuestro equipo revisando cada semana.' },
-  completa: { n: 'Implementación completa', usd: 1500, mods: 8, para: 'Para tener a EVO dentro de tu operación.' }
+  acceso: { n: 'EVO 300', sub: 'Acceso listo', usd: 300, mods: 3, para: 'Para equipos que ya saben de pauta y quieren ir más rápido.',
+    msj: '👋 ¡Hola! Quiero empezar con *EVO 300*.\n⚡ Mi equipo ya sabe de pauta y queremos ir más rápido.' },
+  supervision: { n: 'EVO 600', sub: 'Acceso + supervisión', usd: 600, mods: 5, para: 'Para tener a nuestro equipo revisando cada semana.',
+    msj: '👋 ¡Hola! Quiero empezar con *EVO 600*.\n🔎 Me interesa que su equipo revise mi marketing cada semana.' },
+  completa: { n: 'EVO 1500', sub: 'Implementación completa', usd: 1500, mods: 8, para: 'Para tener a EVO dentro de tu operación.',
+    msj: '👋 ¡Hola! Quiero empezar con *EVO 1500*.\n🚀 Quiero a EVO dentro de mi empresa, conectado a mis sistemas.' }
 };
 const MODS = ['Ficha de tu marca armada en EVO', 'Meta, Drive y hojas de cálculo conectadas', 'Soporte si algo se traba', 'Revisión semanal de nuestro equipo', 'Una persona que resuelve lo que salga raro', 'Instalación en tu empresa', 'Conexión con tus sistemas', 'Sesiones de capacitación y estrategia'];
 const claves = Object.keys(PLANES), miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -472,7 +475,7 @@ function elige(k) {
     const on = i < P.mods; b.classList.toggle('on', on); b.setAttribute('aria-disabled', on);
     b.setAttribute('aria-label', MODS[i] + (on ? ', incluido' : ', se incluye en ' + PLANES[claves.find(c => PLANES[c].mods > i)].n));
   });
-  $('#plan-nom').textContent = P.n; $('#plan-para').textContent = P.para;
+  $('#plan-nom').textContent = P.n + ' · ' + P.sub; $('#plan-para').textContent = P.para;
   $('#contratar').textContent = 'Contratar ' + P.n;
   $('#barra-n').textContent = P.n; $('#barra-p').textContent = miles(P.usd) + ' USD / mes + IGV';
   $('#hoja-plan').textContent = P.n; $('#hoja-precio').textContent = miles(P.usd) + ' USD + IGV';
@@ -493,7 +496,7 @@ function pagoDe(k) { const u = (CFG.pago || {})[k] || ''; return /^https:\/\//.t
 function via() { return pagoDe(plan) ? 'pago' : wa ? 'whatsapp' : correo ? 'correo' : 'nada'; }
 function mensaje() {
   const n = $('#f-nombre').value.trim(), g = $('#f-negocio').value.trim(), P = PLANES[plan];
-  return `Hola, quiero contratar EVO.\nPlan: ${P.n} (${miles(P.usd)} USD al mes + IGV)` + (n ? `\nNombre: ${n}` : '') + (g ? `\nNegocio: ${g}` : '') + '\nPor favor, cotícenme la implementación inicial.';
+  return P.msj + (n ? `\n🙋 Soy ${n}` : '') + (g ? `\n🏢 Mi negocio: ${g}` : '') + `\n💳 Plan: ${miles(P.usd)} USD al mes + IGV\n¿Me cotizan la implementación inicial?`;
 }
 function preparaHoja() {
   const v = via();
@@ -515,7 +518,7 @@ $('#hoja-form').addEventListener('submit', e => {
   if (v === 'pago') location.href = pagoDe(plan);
   else if (v === 'whatsapp') location.href = `https://wa.me/${wa}?text=${encodeURIComponent(m)}`;
   else {
-    if (v === 'correo') location.href = `mailto:${correo}?subject=${encodeURIComponent('Quiero contratar EVO: ' + PLANES[plan].n)}&body=${encodeURIComponent(m)}`;
+    if (v === 'correo') location.href = `mailto:${correo}?subject=${encodeURIComponent('Quiero contratar ' + PLANES[plan].n)}&body=${encodeURIComponent(m)}`;
     $('#pendiente').hidden = false;
     $('#sol-txt').value = m; $('#hoja-form').hidden = true; $('#solicitud').hidden = false;
     $('#sol-compartir').hidden = !navigator.share; $('#sol-copiar').textContent = 'Copiar'; $('#sol-copiar').focus();
