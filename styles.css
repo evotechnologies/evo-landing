@@ -267,42 +267,17 @@ details p{color:var(--gris);padding:0 30px 18px 0;max-width:62ch}
 .barra.ve{transform:none;visibility:visible}
 .barra span{display:block;font-size:14px;color:var(--luz2);line-height:1.3}
 
-/* contratación */
-.hoja{border:0;padding:24px 20px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:100%;margin:auto 0 0;max-height:94dvh;overflow:auto;background:#fff;color:var(--texto);border-radius:22px 22px 0 0;border-top:5px solid var(--ambar)}
-.hoja[open]{animation:hoja .32s both}
-.hoja::backdrop{background:rgba(0,8,14,.72)}
-.cerrar{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center}
-.cerrar svg{stroke:var(--texto)}
-.pide{font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8a5200}
-.hoja h2{font-size:30px;margin:10px 40px 14px 0}
-.hoja-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hoja-tabs button{min-height:46px;border-radius:10px;font:500 20px/1 Oswald,sans-serif;box-shadow:inset 0 0 0 1px #c3d4de}
-.hoja-tabs [aria-checked=true]{background:#04202f;color:#fff}
-.hoja dl{margin:12px 0}
-.hoja dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e0eaf0;font-size:16px}
-.hoja dt{color:var(--gris)}.hoja dd{font-weight:650;text-align:right}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.campos label,.solicitud label{font-size:15px;font-weight:600}
-.campos input,.solicitud textarea{display:block;width:100%;margin-top:5px;border:1.5px solid #9db4c1;border-radius:10px;padding:0 12px;height:48px;font-size:16px;font-weight:400;background:#fff}
-.solicitud textarea{height:auto;padding:10px 12px;resize:none;line-height:1.4}
-.sol-b{display:flex;gap:10px;margin-top:10px}.sol-b .btn{flex:1}
-.pendiente{margin-top:12px;font-size:14.5px;background:#fff4de;border-radius:10px;padding:11px 13px}
-.pendiente b{color:#8a5200}
-#hoja-no{margin:4px auto 0;display:flex}
-
 @keyframes entra{from{opacity:0;transform:translateY(5px)}}
 @keyframes sube{from{opacity:0;transform:translateY(12px)}}
 @keyframes late{to{opacity:.35}}
 @keyframes gira{to{transform:rotate(1turn)}}
 @keyframes crece{from{transform:scaleY(0)}}
 @keyframes niega{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-@keyframes hoja{from{transform:translateY(60px);opacity:0}}
 
 @media (min-width:700px){
   .fichas{grid-template-columns:repeat(3,1fr);gap:16px}.ficha{height:168px}.cara{padding:20px}.cara.f{font-size:19px}.cara.r{font-size:16px}
   .pasa-cab{grid-template-columns:1fr 132px}
   .hechos{grid-template-columns:repeat(3,1fr);gap:28px}
-  .hoja{width:480px;margin:auto;border-radius:20px;padding:28px}
   .cielo{height:270px}.cielo strong{font-size:104px}.cielo .sol{width:84px;height:84px;margin:-42px 0 0 -42px}
   .charla{max-width:760px;margin-inline:auto}
   .llave{max-width:680px;padding:24px}

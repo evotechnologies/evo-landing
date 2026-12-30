@@ -174,7 +174,7 @@
         <h3 id="plan-nom">EVO 600 · Acceso + supervisión</h3>
         <p id="plan-para"></p>
         <ul class="modulos" id="modulos"></ul>
-        <button type="button" class="btn btn-grande btn-ancho" id="contratar">Contratar EVO 600</button>
+        <a class="btn btn-grande btn-ancho" id="contratar" data-contratar target="_blank" rel="noopener" href="https://wa.me/51983417075">Contratar EVO 600</a>
         <p class="nota">La implementación inicial es un pago único que se cotiza según tu caso. La inversión en publicidad va aparte.</p>
       </div>
     </div>
@@ -209,7 +209,7 @@
   <img src="media/evo-de-noche-hd.jpg" alt="Una tablet con EVO trabajando junto a una piscina, de noche" loading="lazy" width="1080" height="945">
   <div class="wrap fin-in">
     <h2>Tu idea avanza. <em>Tú descansas.</em></h2>
-    <button type="button" class="btn btn-grande" data-contratar>Contratar EVO</button>
+    <a class="btn btn-grande" data-contratar target="_blank" rel="noopener" href="https://wa.me/51983417075">Contratar EVO 600</a>
     <a class="enlace claro" href="#demo">Probar otro pedido</a>
   </div>
 </section>
@@ -218,36 +218,7 @@
 <footer class="pie"><div class="wrap"><span class="logo"><span class="iso" aria-hidden="true"></span>EVO</span><p>Hecho en Lima · © 2026 Evo</p>
   <nav aria-label="Legal y contacto"><a href="mailto:franco@evo.pe?subject=Consulta%20sobre%20EVO">franco@evo.pe</a><a href="/privacidad/">Política de privacidad</a><a href="/terminos/">Términos y condiciones</a><a href="/eliminacion-de-datos/">Eliminación de datos</a><a href="https://app.evo.pe/reclamaciones">Libro de Reclamaciones</a></nav></div></footer>
 
-<div class="barra" id="barra" aria-hidden="true"><p><span id="barra-n">EVO 600</span><b id="barra-p">600 USD / mes + IGV</b></p><button type="button" class="btn" data-contratar tabindex="-1">Contratar</button></div>
-
-<!-- LA ÚLTIMA APROBACIÓN ES LA TUYA -->
-<dialog class="hoja" id="hoja" aria-labelledby="hoja-t">
-  <button type="button" class="cerrar" id="hoja-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <p class="pide">EVO pide tu aprobación</p>
-  <h2 id="hoja-t">Empezar con <span id="hoja-plan">EVO 600</span></h2>
-  <div class="hoja-tabs" id="hoja-tabs" role="radiogroup" aria-label="Cambiar de plan">
-    <button type="button" role="radio" data-plan="acceso">300</button><button type="button" role="radio" data-plan="supervision">600</button><button type="button" role="radio" data-plan="completa">1.500</button>
-  </div>
-  <dl>
-    <div><dt>Primer mes</dt><dd id="hoja-precio">600 USD + IGV</dd></div>
-    <div><dt>Implementación inicial</dt><dd>Pago único, a cotizar</dd></div>
-    <div><dt>Tu pauta</dt><dd>Directo a la plataforma</dd></div>
-  </dl>
-  <form id="hoja-form" novalidate>
-    <div class="campos" id="campos">
-      <label>Tu nombre<input id="f-nombre" autocomplete="name" maxlength="60"></label>
-      <label>Tu negocio<input id="f-negocio" autocomplete="organization" maxlength="80"></label>
-    </div>
-    <button type="submit" class="btn btn-grande btn-ancho" id="hoja-ok">Contratar</button>
-  </form>
-  <div class="solicitud" id="solicitud" hidden>
-    <label for="sol-txt">Tu solicitud está lista</label>
-    <textarea id="sol-txt" rows="7" readonly></textarea>
-    <div class="sol-b"><button type="button" class="btn" id="sol-copiar">Copiar</button><button type="button" class="btn btn-linea-osc" id="sol-compartir" hidden>Compartir</button></div>
-  </div>
-  <p class="pendiente" id="pendiente" hidden>Revisa el mensaje en tu correo y envíalo desde ahí; hasta entonces no nos llega nada. ¿No se abrió? Copia tu solicitud y escríbenos a <a href="mailto:franco@evo.pe">franco@evo.pe</a>.</p>
-  <button type="button" class="enlace" id="hoja-no">Ahora no</button>
-</dialog>
+<div class="barra" id="barra" aria-hidden="true"><p><span id="barra-n">EVO 600</span><b id="barra-p">600 USD / mes + IGV</b></p><a class="btn" data-contratar tabindex="-1" target="_blank" rel="noopener" href="https://wa.me/51983417075">Contratar</a></div>
 
 <script src="app.js"></script>
 </body>

@@ -450,16 +450,20 @@ $('#switch').addEventListener('click', () => {
 
 /* ── Planes ────────────────────────────────────────────────────────────── */
 const PLANES = {
-  acceso: { n: 'EVO 300', sub: 'Acceso listo', usd: 300, mods: 3, para: 'Para equipos que ya saben de pauta y quieren ir más rápido.',
-    msj: '👋 ¡Hola! Quiero empezar con *EVO 300*.\n⚡ Mi equipo ya sabe de pauta y queremos ir más rápido.' },
-  supervision: { n: 'EVO 600', sub: 'Acceso + supervisión', usd: 600, mods: 5, para: 'Para tener a nuestro equipo revisando cada semana.',
-    msj: '👋 ¡Hola! Quiero empezar con *EVO 600*.\n🔎 Me interesa que su equipo revise mi marketing cada semana.' },
-  completa: { n: 'EVO 1500', sub: 'Implementación completa', usd: 1500, mods: 8, para: 'Para tener a EVO dentro de tu operación.',
-    msj: '👋 ¡Hola! Quiero empezar con *EVO 1500*.\n🚀 Quiero a EVO dentro de mi empresa, conectado a mis sistemas.' }
+  acceso: { n: 'EVO 300', sub: 'Acceso listo', usd: 300, mods: 3, para: 'Para equipos que ya saben de pauta y quieren ir más rápido.' },
+  supervision: { n: 'EVO 600', sub: 'Acceso + supervisión', usd: 600, mods: 5, para: 'Para tener a nuestro equipo revisando cada semana.' },
+  completa: { n: 'EVO 1500', sub: 'Implementación completa', usd: 1500, mods: 8, para: 'Para tener a EVO dentro de tu operación.' }
 };
 const MODS = ['Ficha de tu marca armada en EVO', 'Meta, Drive y hojas de cálculo conectadas', 'Soporte si algo se traba', 'Revisión semanal de nuestro equipo', 'Una persona que resuelve lo que salga raro', 'Instalación en tu empresa', 'Conexión con tus sistemas', 'Sesiones de capacitación y estrategia'];
 const claves = Object.keys(PLANES), miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 let plan = 'supervision', cuenta = 0, precioVisto = 600;
+
+// Contratar: directo a WhatsApp con el plan elegido.
+const wa = String(CFG.whatsapp || '').replace(/\D/g, '');
+function enlaceWA(k) {
+  const texto = 'Quiero el ' + PLANES[k].n + ', porfa, pásenme la información de pago';
+  return 'https://wa.me/' + wa + '?text=' + encodeURIComponent(texto);
+}
 
 const dial = $('#dial'); sv('circle', { r: 165 }, dial);
 const segs = MODS.map((_, i) => sv('path', { d: arco(188, i * 45 + 1.5, i * 45 + 43.5) }, dial));
@@ -469,16 +473,15 @@ const mods = MODS.map((m, i) => {
 });
 function elige(k) {
   plan = k; const P = PLANES[k];
-  $$('#tabs button, #hoja-tabs button').forEach(b => { const s = b.dataset.plan === k; b.setAttribute('aria-checked', s); b.tabIndex = s ? 0 : -1; });
+  $$('#tabs button').forEach(b => { const s = b.dataset.plan === k; b.setAttribute('aria-checked', s); b.tabIndex = s ? 0 : -1; });
   segs.forEach((s, i) => { s.style.transitionDelay = (i < P.mods ? i * 45 : 0) + 'ms'; s.classList.toggle('on', i < P.mods); });
   mods.forEach((b, i) => {
     const on = i < P.mods; b.classList.toggle('on', on); b.setAttribute('aria-disabled', on);
     b.setAttribute('aria-label', MODS[i] + (on ? ', incluido' : ', se incluye en ' + PLANES[claves.find(c => PLANES[c].mods > i)].n));
   });
   $('#plan-nom').textContent = P.n + ' · ' + P.sub; $('#plan-para').textContent = P.para;
-  $('#contratar').textContent = 'Contratar ' + P.n;
+  $$('[data-contratar]').forEach(x => { x.href = enlaceWA(k); if (!x.closest('#barra')) x.textContent = 'Contratar ' + P.n; });
   $('#barra-n').textContent = P.n; $('#barra-p').textContent = miles(P.usd) + ' USD / mes + IGV';
-  $('#hoja-plan').textContent = P.n; $('#hoja-precio').textContent = miles(P.usd) + ' USD + IGV';
   cancelAnimationFrame(cuenta); const de = precioVisto, t0 = performance.now();
   if (quieto.matches || de === P.usd) { precioVisto = P.usd; $('#precio').textContent = miles(P.usd); }
   else (function f(t) {
@@ -486,53 +489,9 @@ function elige(k) {
     precioVisto = p === 1 ? P.usd : Math.round((de + (P.usd - de) * p) / 10) * 10;
     $('#precio').textContent = miles(precioVisto); if (p < 1) cuenta = requestAnimationFrame(f);
   })(t0);
-  preparaHoja();
 }
 
-/* ── Contratar ─────────────────────────────────────────────────────────── */
-const hoja = $('#hoja');
-const wa = String(CFG.whatsapp || '').replace(/\D/g, ''), correo = /^\S+@\S+\.\S+$/.test(CFG.correo || '') ? CFG.correo : '';
-function pagoDe(k) { const u = (CFG.pago || {})[k] || ''; return /^https:\/\//.test(u) ? u : ''; }
-function via() { return pagoDe(plan) ? 'pago' : wa ? 'whatsapp' : correo ? 'correo' : 'nada'; }
-function mensaje() {
-  const n = $('#f-nombre').value.trim(), g = $('#f-negocio').value.trim(), P = PLANES[plan];
-  return P.msj + (n ? `\n🙋 Soy ${n}` : '') + (g ? `\n🏢 Mi negocio: ${g}` : '') + `\n💳 Plan: ${miles(P.usd)} USD al mes + IGV\n¿Me cotizan la implementación inicial?`;
-}
-function preparaHoja() {
-  const v = via();
-  $('#campos').hidden = v === 'pago'; $('#pendiente').hidden = true; $('#solicitud').hidden = true; $('#hoja-form').hidden = false;
-  $('#hoja-ok').textContent = { pago: 'Pagar con tarjeta', whatsapp: 'Contratar por WhatsApp', correo: 'Contratar por correo', nada: 'Preparar mi solicitud' }[v];
-}
-function abre() { preparaHoja(); if (!hoja.open) hoja.showModal(); hoja.scrollTop = 0; }
-$('#contratar').addEventListener('click', abre);
-if (location.hash === '#solicitud') addEventListener('load', abre);
-$$('[data-contratar]').forEach(b => b.addEventListener('click', abre));
-['#hoja-x', '#hoja-no'].forEach(s => $(s).addEventListener('click', () => hoja.close()));
-hoja.addEventListener('click', e => {
-  if (e.target !== hoja) return;
-  const r = hoja.getBoundingClientRect();
-  if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) hoja.close();
-});
-$('#hoja-form').addEventListener('submit', e => {
-  e.preventDefault(); const v = via(), m = mensaje();
-  if (v === 'pago') location.href = pagoDe(plan);
-  else if (v === 'whatsapp') location.href = `https://wa.me/${wa}?text=${encodeURIComponent(m)}`;
-  else {
-    if (v === 'correo') location.href = `mailto:${correo}?subject=${encodeURIComponent('Quiero contratar ' + PLANES[plan].n)}&body=${encodeURIComponent(m)}`;
-    $('#pendiente').hidden = false;
-    $('#sol-txt').value = m; $('#hoja-form').hidden = true; $('#solicitud').hidden = false;
-    $('#sol-compartir').hidden = !navigator.share; $('#sol-copiar').textContent = 'Copiar'; $('#sol-copiar').focus();
-  }
-});
-$('#sol-copiar').addEventListener('click', async () => {
-  const t = $('#sol-txt'); let ok = false;
-  try { await navigator.clipboard.writeText(t.value); ok = true; }
-  catch { t.select(); try { ok = document.execCommand('copy'); } catch { /* queda seleccionado */ } }
-  $('#sol-copiar').textContent = ok ? 'Copiada' : 'Selecciona y copia';
-});
-$('#sol-compartir').addEventListener('click', () => navigator.share({ text: $('#sol-txt').value }).catch(() => {}));
-
-['#tabs', '#hoja-tabs'].forEach(s => {
+['#tabs'].forEach(s => {
   $(s).addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if (b) elige(b.dataset.plan); });
   $(s).addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
@@ -548,17 +507,19 @@ $$('.preg').forEach(p => p.addEventListener('click', e => {
   if (!resp.revisa || !resp.instala) { v.textContent = 'Una más y te lo digo.'; return; }
   elige(resp.instala === 'si' ? 'completa' : resp.revisa === 'evo' ? 'supervision' : 'acceso');
   v.replaceChildren(el('span', {}, 'Te conviene ', el('b', { text: PLANES[plan].n }), `, ${miles(PLANES[plan].usd)} USD al mes + IGV.`),
-    el('button', { type: 'button', class: 'btn', text: 'Contratar este plan', onclick: abre }));
+    el('a', { class: 'btn', href: enlaceWA(plan), target: '_blank', rel: 'noopener', text: 'Contratar este plan' }));
 }));
 
 const pedido = new URLSearchParams(location.search).get('plan');
 elige(PLANES[pedido] ? pedido : 'supervision');
+// Las páginas legales enlazan a /#solicitud: ahora lleva a los planes.
+if (location.hash === '#solicitud') location.replace('#planes');
 
 /* ── Barra fija del celular ────────────────────────────────────────────── */
 const enVista = new Set(), barra = $('#barra');
 const vig = new IntersectionObserver(es => {
   es.forEach(x => x.isIntersecting ? enVista.add(x.target.id) : enVista.delete(x.target.id));
-  const ve = !enVista.size; barra.classList.toggle('ve', ve); barra.setAttribute('aria-hidden', !ve); $('button', barra).tabIndex = ve ? 0 : -1;
+  const ve = !enVista.size; barra.classList.toggle('ve', ve); barra.setAttribute('aria-hidden', !ve); $('a', barra).tabIndex = ve ? 0 : -1;
 });
 ['#demo', '#planes', '#fin'].forEach(s => vig.observe($(s)));
 })();
